@@ -24,6 +24,7 @@
         /* Typography System Overrides to match Design Specs */
         body {
             font-family: 'Inter Tight', sans-serif;
+            background-color: #FDFDFD;
         }
         .font-serif {
             font-family: 'Playfair Display', serif;
@@ -59,13 +60,13 @@
         }
     </style>
 </head>
-<body class="bg-[#FDFDFD]">
+<body class="bg-[#FDFDFD] text-[#1A1A1A]">
     <div id="root"></div>
 
     <script type="text/babel">
         const { useState, useEffect } = React;
 
-        // --- Icon Components (Replaced lucide-react imports for standalone HTML) ---
+        // --- Icon Components ---
         const IconWrapper = ({ children, ...props }) => (
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
                 {children}
@@ -79,12 +80,81 @@
         const Menu = (props) => <IconWrapper {...props}><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></IconWrapper>;
         const Command = (props) => <IconWrapper {...props}><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></IconWrapper>;
         const Hash = (props) => <IconWrapper {...props}><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></IconWrapper>;
-        const Play = (props) => <IconWrapper {...props}><polygon points="5 3 19 12 5 21 5 3"/></IconWrapper>;
-        const Box = (props) => <IconWrapper {...props}><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/></IconWrapper>;
+        const Type = (props) => <IconWrapper {...props}><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></IconWrapper>;
+        const Archive = (props) => <IconWrapper {...props}><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></IconWrapper>;
+
+        // --- View Components ---
+
+        // 1. About View
+        const AboutView = () => (
+            <div className="pt-48 pb-24 px-6 max-w-[800px] mx-auto animate-fade-in-up">
+                <span className="text-xs font-bold tracking-widest text-[#1A1A1A]/40 uppercase mb-4 block">Manifesto</span>
+                <h2 className="font-serif text-4xl md:text-5xl mb-8 leading-tight">Quiet Confidence in a Noisy World.</h2>
+                <div className="space-y-6 text-lg text-[#1A1A1A]/70 font-light leading-relaxed">
+                    <p>
+                        AEON was born from a desire to curate the chaos of the generative AI revolution. As tools become more powerful, the need for <strong>editorial taste</strong> becomes paramount.
+                    </p>
+                    <p>
+                        We do not collect everything. We collect the essential. Our prompts are tested for high-fidelity output, ensuring they serve as reliable building blocks for Creative Directors, Technologists, and Designers.
+                    </p>
+                    <p>
+                        This platform operates as a living library. It is designed to be calm, legible, and focused—a workspace, not a billboard.
+                    </p>
+                </div>
+                <div className="mt-12 pt-12 border-t border-[#E5E5E0] grid grid-cols-2 gap-8">
+                    <div>
+                        <h3 className="font-serif text-xl mb-2">Contact</h3>
+                        <p className="text-sm text-[#1A1A1A]/60">hello@aeon.lab</p>
+                    </div>
+                    <div>
+                        <h3 className="font-serif text-xl mb-2">Studio</h3>
+                        <p className="text-sm text-[#1A1A1A]/60">Ajman, UAE</p>
+                    </div>
+                </div>
+            </div>
+        );
+
+        // 2. Archive View
+        const ArchiveView = () => (
+            <div className="pt-32 pb-24 px-6 max-w-[1200px] mx-auto animate-fade-in-up">
+                <div className="flex items-end justify-between mb-12 border-b border-[#E5E5E0] pb-6">
+                    <div>
+                        <div className="text-xs font-bold tracking-widest text-[#1A1A1A]/40 uppercase mb-2">The Vault</div>
+                        <h2 className="font-serif text-3xl md:text-4xl">Archived Collections</h2>
+                    </div>
+                </div>
+                <div className="w-full text-left border-collapse">
+                    <div className="grid grid-cols-12 border-b border-[#E5E5E0] pb-2 text-xs font-bold tracking-widest text-[#1A1A1A]/40 uppercase">
+                        <div className="col-span-1">ID</div>
+                        <div className="col-span-5">Collection Name</div>
+                        <div className="col-span-3">Date</div>
+                        <div className="col-span-3 text-right">Status</div>
+                    </div>
+                    {[
+                        {id: "09", name: "Cyberpunk 2077 Glitch UI", date: "Nov 2023", status: "Deprecated"},
+                        {id: "08", name: "Midjourney v4.0 Alpha Studies", date: "Aug 2023", status: "Legacy"},
+                        {id: "07", name: "Stable Diffusion 1.5 Portraits", date: "June 2023", status: "Legacy"},
+                        {id: "06", name: "Dall-E 2 Experimental", date: "Jan 2023", status: "Offline"},
+                        {id: "05", name: "Abstract Fluid Simulations", date: "Dec 2022", status: "Moved to v2"},
+                    ].map((row) => (
+                        <div key={row.id} className="grid grid-cols-12 py-4 border-b border-[#E5E5E0] hover:bg-[#F5F5F0] transition-colors cursor-pointer group text-sm">
+                            <div className="col-span-1 font-mono text-[#1A1A1A]/40">{row.id}</div>
+                            <div className="col-span-5 font-medium group-hover:pl-2 transition-all">{row.name}</div>
+                            <div className="col-span-3 text-[#1A1A1A]/60">{row.date}</div>
+                            <div className="col-span-3 text-right text-[#1A1A1A]/40 flex justify-end items-center gap-2">
+                                {row.status} <Archive size={12} />
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        );
+
 
         // --- Main Application ---
         const AeonPlatform = () => {
             const [scrolled, setScrolled] = useState(false);
+            const [activeView, setActiveView] = useState('index'); 
             
             useEffect(() => {
                 const handleScroll = () => {
@@ -94,165 +164,236 @@
                 return () => window.removeEventListener('scroll', handleScroll);
             }, []);
 
-            // Data: UI Design Prompts
+            // Robust Image Error Handler
+            const handleImageError = (e) => {
+                e.target.onerror = null; 
+                e.target.src = "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&q=80&w=1000"; // Fallback Gradient
+            };
+
+            // Data Definitions
             const uiPrompts = [
-                {
-                    id: 1,
-                    title: "Minimal Editorial Interface",
-                    category: "Web Application",
-                    prompt: "Design a minimalist editorial user interface for a web application, generous white space, refined Serif and Sans-Serif typography pairing, strict 12-column grid structure, restrained color accents (monochrome with one muted earth tone), subtle hover transitions, high-fidelity UI mockup, 4k, trending on Behance --ar 3:2 --v 6.0",
-                    image: "https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&q=80&w=1000",
-                    color: "bg-[#F5F5F0]",
-                    palette: ["#1A1A1A", "#F5F5F0", "#D4D4D0"]
+                { 
+                    id: 1, 
+                    title: "Minimal Editorial Interface", 
+                    category: "Web Application", 
+                    prompt: "Design a minimalist editorial user interface for a web application, generous white space, refined Serif and Sans-Serif typography pairing, strict 12-column grid structure...", 
+                    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&q=80&w=1000", 
+                    color: "bg-[#F5F5F0]", 
+                    palette: ["#1A1A1A", "#F5F5F0", "#D4D4D0"] 
                 },
-                {
-                    id: 5,
-                    title: "The Bento Grid System",
-                    category: "Dashboard Layout",
-                    prompt: "Modern 'Bento Box' style UI layout, highly modular grid system, soft rounded corners, frosted glass cards on a light grey background, large typography for data points, minimal icons, Apple design aesthetic, soft diffuse shadows, palette of white, light grey, and jet black only --ar 16:9 --style raw",
-                    image: "https://images.unsplash.com/photo-1481487484168-9b930d5b7d9d?auto=format&fit=crop&q=80&w=1000",
-                    color: "bg-[#F3F4F6]",
-                    palette: ["#FFFFFF", "#F3F4F6", "#000000"]
+                { 
+                    id: 5, 
+                    title: "The Bento Grid System", 
+                    category: "Dashboard Layout", 
+                    prompt: "Modern 'Bento Box' style UI layout, highly modular grid system, soft rounded corners, frosted glass cards on a light grey background...", 
+                    image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=1000", 
+                    color: "bg-[#F3F4F6]", 
+                    palette: ["#FFFFFF", "#F3F4F6", "#000000"] 
                 },
-                {
-                    id: 9,
-                    title: "Generative AI Chat UI",
-                    category: "Conversational Interface",
-                    prompt: "Next-gen AI chat interface, floating pill-shaped input field centered on screen, backdrop blur, subtle glowing aura, minimal typography, absence of clutter, 'magic' aesthetic, soft gradients of violet and blue on white, ultra-clean interaction design --ar 16:9",
-                    image: "https://images.unsplash.com/photo-1617791160505-6f00504e3519?auto=format&fit=crop&q=80&w=1000",
-                    color: "bg-[#F8F9FA]",
-                    palette: ["#FFFFFF", "#7B61FF", "#F0F0F0"]
+                { 
+                    id: 9, 
+                    title: "Generative AI Chat UI", 
+                    category: "Conversational Interface", 
+                    prompt: "Next-gen AI chat interface, floating pill-shaped input field centered on screen, backdrop blur, subtle glowing aura, minimal typography, absence of clutter...", 
+                    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1000", 
+                    color: "bg-[#F8F9FA]", 
+                    palette: ["#FFFFFF", "#7B61FF", "#F0F0F0"] 
                 },
-                {
-                    id: 6,
-                    title: "Neo-Brutalist Typographic",
-                    category: "Portfolio Site",
-                    prompt: "Neo-brutalist web design, massive heavy sans-serif typography, stark high contrast black and white layout with single 'Electric Lime' accent color, visible grid lines, raw aesthetic, brutalist buttons with hard shadows, no gradients, flat design, interactive UI --ar 3:2",
-                    image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=1000",
-                    color: "bg-[#FFFFFF]",
-                    palette: ["#000000", "#FFFFFF", "#CCFF00"]
+                { 
+                    id: 6, 
+                    title: "Neo-Brutalist Typographic", 
+                    category: "Portfolio Site", 
+                    prompt: "Neo-brutalist web design, massive heavy sans-serif typography, stark high contrast black and white layout with single 'Electric Lime' accent color...", 
+                    image: "https://images.unsplash.com/photo-1592495994548-d3b259d64871?auto=format&fit=crop&q=80&w=1000", 
+                    color: "bg-[#FFFFFF]", 
+                    palette: ["#000000", "#FFFFFF", "#CCFF00"] 
                 },
-                {
-                    id: 2,
-                    title: "Swiss International Dashboard",
-                    category: "Data Visualization",
-                    prompt: "Swiss International Style dashboard UI, heavy usage of Helvetica Neue, extremely high contrast black and white layout with one signal red accent color, strict modular grid, lack of decorative elements, focus on data visualization and typographic hierarchy, clean lines --ar 16:9 --style raw",
-                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000",
-                    color: "bg-[#EAEAEA]",
-                    palette: ["#000000", "#EAEAEA", "#FF3B30"]
+                { 
+                    id: 2, 
+                    title: "Swiss International Dashboard", 
+                    category: "Data Visualization", 
+                    prompt: "Swiss International Style dashboard UI, heavy usage of Helvetica Neue, extremely high contrast black and white layout with one signal red accent color...", 
+                    image: "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&q=80&w=1000", 
+                    color: "bg-[#EAEAEA]", 
+                    palette: ["#000000", "#EAEAEA", "#FF3B30"] 
                 },
-                {
-                    id: 7,
-                    title: "Spatial Computing Glass",
-                    category: "VisionOS Interface",
-                    prompt: "Spatial computing interface floating in 3D space, multi-layered frosted glass panels, depth of field, white typography, soft ambient occlusion, 'VisionOS' aesthetic, ultra-clean, futuristic but minimal, palette of transparent white and deep blur --ar 16:9",
-                    image: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=1000",
-                    color: "bg-[#E8EEF1]",
-                    palette: ["#FFFFFF", "#E8EEF1", "#A0A0A0"]
+                { 
+                    id: 7, 
+                    title: "Spatial Computing Glass", 
+                    category: "VisionOS Interface", 
+                    prompt: "Spatial computing interface floating in 3D space, multi-layered frosted glass panels, depth of field, white typography, soft ambient occlusion...", 
+                    image: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=1000", 
+                    color: "bg-[#E8EEF1]", 
+                    palette: ["#FFFFFF", "#E8EEF1", "#A0A0A0"] 
                 },
-                {
-                    id: 10,
-                    title: "Spatial Commerce Product",
-                    category: "AR Shopping",
-                    prompt: "Augmented reality e-commerce card floating in mid-air, displaying a 3D sneaker render, minimal white UI controls orbiting the object, glassmorphism panel for price and buy button, high fidelity, 8k render, clean studio background --ar 1:1",
-                    image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&q=80&w=1000",
-                    color: "bg-[#FFFFFF]",
-                    palette: ["#000000", "#FFFFFF", "#FF4D4D"]
+                { 
+                    id: 10, 
+                    title: "Spatial Commerce Product", 
+                    category: "AR Shopping", 
+                    prompt: "Augmented reality e-commerce card floating in mid-air, displaying a 3D sneaker render, minimal white UI controls orbiting the object...", 
+                    image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=1000", 
+                    color: "bg-[#FFFFFF]", 
+                    palette: ["#000000", "#FFFFFF", "#FF4D4D"] 
                 },
-                {
-                    id: 8,
-                    title: "Sustainable Tech SaaS",
-                    category: "Landing Page",
-                    prompt: "Eco-tech SaaS landing page, palette of Deep Forest Green, Cream, and Charcoal. Clean serif headlines, thin line iconography, nature-tech fusion, generous whitespace, trust-building aesthetic, minimal navigation, high-end corporate feel --ar 3:2",
-                    image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1000",
-                    color: "bg-[#F0F2EF]",
-                    palette: ["#1B4D3E", "#F5F5DC", "#2C2C2C"]
+                { 
+                    id: 8, 
+                    title: "Sustainable Tech SaaS", 
+                    category: "Landing Page", 
+                    prompt: "Eco-tech SaaS landing page, palette of Deep Forest Green, Cream, and Charcoal. Clean serif headlines, thin line iconography...", 
+                    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb77c35d?auto=format&fit=crop&q=80&w=1000", 
+                    color: "bg-[#F0F2EF]", 
+                    palette: ["#1B4D3E", "#F5F5DC", "#2C2C2C"] 
                 }
             ];
 
-            // Data: Photography Styles
             const photoPrompts = [
-                {
-                    id: 101,
-                    title: "Minimal Editorial Studio",
-                    prompt: "Minimalist editorial studio photography, a single organic object placed on a pedestal, soft controlled lighting, neutral beige tones, precise composition, subtle texture detail, shot on Hasselblad X1D.",
-                    image: "https://images.unsplash.com/photo-1534534747443-691d8d1b74ac?auto=format&fit=crop&q=80&w=800"
-                },
-                {
-                    id: 105,
-                    title: "Technological Knolling",
-                    prompt: "Deconstructed gadget photography, 'knolling' style flat lay, perfectly organized components on a matte neutral background, even studio lighting, high tech aesthetic, viral tech photography.",
-                    image: "https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&q=80&w=800"
-                },
-                {
-                    id: 109,
-                    title: "Solarpunk Ecology",
-                    prompt: "Solarpunk futuristic city photography, harmonious blend of high-tech architecture and lush green vegetation, bright natural sunlight, optimistic atmosphere, golden hour, wide angle, highly detailed.",
-                    image: "https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?auto=format&fit=crop&q=80&w=800"
-                },
-                {
-                    id: 106,
-                    title: "Cinematic Noir Shadow",
-                    prompt: "Black and white noir photography, venetian blind shadows casting across a subject's face, high contrast, mysterious atmosphere, cinematic lighting, grain texture, classic hollywood style.",
-                    image: "https://images.unsplash.com/photo-1496345875659-11f7dd282d1d?auto=format&fit=crop&q=80&w=800"
-                },
-                {
-                    id: 102,
-                    title: "Architectural Brutalism",
-                    prompt: "Abstract architectural photography, concrete brutalist structures, hard sunlight casting sharp geometric shadows, clear blue sky, low angle shot, texture of raw cement, minimalism.",
-                    image: "https://images.unsplash.com/photo-1518135114454-e9188d65151b?auto=format&fit=crop&q=80&w=800"
-                },
-                {
-                    id: 107,
-                    title: "Abstract Liquid 3D",
-                    prompt: "Abstract macro photography of iridescent liquid metal, fluid shapes, chrome texture, studio lighting with colorful gels, holographic reflections, modern 3D render aesthetic, 8k resolution.",
-                    image: "https://images.unsplash.com/photo-1550684848-86c57f0cb493?auto=format&fit=crop&q=80&w=800"
-                },
-                {
-                    id: 110,
-                    title: "Infrared Surrealism",
-                    prompt: "Surreal landscape photography, Kodak Aerochrome style, false color infrared, pink foliage and turquoise sky, dreamlike quality, film grain, ethereal atmosphere, fine art photography.",
-                    image: "https://images.unsplash.com/photo-1469122312224-c5846569af67?auto=format&fit=crop&q=80&w=800"
-                },
-                {
-                    id: 108,
-                    title: "Surreal Levitation",
-                    prompt: "Surreal minimalist photography, a chair floating in a void space, soft pastel sky background, dreamlike atmosphere, Rene Magritte influence, clean composition, conceptual art.",
-                    image: "https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?auto=format&fit=crop&q=80&w=800"
-                }
+                { id: 101, title: "Minimal Editorial Studio", prompt: "Minimalist editorial studio photography...", image: "https://images.unsplash.com/photo-1534534747443-691d8d1b74ac?auto=format&fit=crop&q=80&w=800" },
+                { id: 105, title: "Technological Knolling", prompt: "Deconstructed gadget photography, 'knolling' style...", image: "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&q=80&w=800" },
+                { id: 109, title: "Solarpunk Ecology", prompt: "Solarpunk futuristic city photography...", image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&q=80&w=800" },
+                { id: 106, title: "Cinematic Noir Shadow", prompt: "Black and white noir photography...", image: "https://images.unsplash.com/photo-1535295972055-1c762f4483e5?auto=format&fit=crop&q=80&w=800" },
+                { id: 102, title: "Architectural Brutalism", prompt: "Abstract architectural photography...", image: "https://images.unsplash.com/photo-1518135114454-e9188d65151b?auto=format&fit=crop&q=80&w=800" },
+                { id: 107, title: "Abstract Liquid 3D", prompt: "Abstract macro photography...", image: "https://images.unsplash.com/photo-1550684848-86c57f0cb493?auto=format&fit=crop&q=80&w=800" },
+                { id: 110, title: "Infrared Surrealism", prompt: "Surreal landscape photography...", image: "https://images.unsplash.com/photo-1469122312224-c5846569af67?auto=format&fit=crop&q=80&w=800" },
+                { id: 108, title: "Surreal Levitation", prompt: "Surreal minimalist photography...", image: "https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?auto=format&fit=crop&q=80&w=800" }
             ];
 
-            // Data: 3D & Motion Art
-            const motionPrompts = [
-                {
-                    id: 201,
-                    title: "Inflated Chrome Typography",
-                    category: "3D Typography",
-                    prompt: "3D inflated balloon typography, liquid chrome texture, reflecting a neon studio environment, ultra-glossy, physics simulation, distorted bubble font, Cinema 4D render, octane render, 8k --ar 1:1",
-                    image: "https://images.unsplash.com/photo-1614853316966-49811d61992f?auto=format&fit=crop&q=80&w=800"
-                },
-                {
-                    id: 202,
-                    title: "Procedural Silk Simulation",
-                    category: "Cloth Physics",
-                    prompt: "Abstract 3D cloth simulation, iridescent silk fabric flowing in zero gravity, soft folds, pearlescent texture, studio lighting, elegant motion freeze, digital fashion aesthetic --ar 3:4",
-                    image: "https://images.unsplash.com/photo-1576506542790-51244b486a6b?auto=format&fit=crop&q=80&w=800"
-                },
-                {
-                    id: 203,
-                    title: "Matte Vinyl Art Toy",
-                    category: "Character Design",
-                    prompt: "Collectible designer toy character, matte soft-touch vinyl texture, pastel color palette, isometric view, cute but minimalist, clean studio lighting, 3D render, blender cycles --ar 1:1",
-                    image: "https://images.unsplash.com/photo-1610484732104-a53d66927a3f?auto=format&fit=crop&q=80&w=800"
-                },
-                {
-                    id: 204,
-                    title: "Glass Dispersion Abstract",
-                    category: "Material Study",
-                    prompt: "Abstract crystal shape, glass dispersion effect, breaking light into rainbow spectrum, chromatic aberration, dark background, sharp details, caustics, raytracing --ar 16:9",
-                    image: "https://images.unsplash.com/photo-1509653087866-91f6c2ab59f2?auto=format&fit=crop&q=80&w=800"
-                }
+            const typePrompts = [
+                { id: 301, title: "Swiss International Poster", category: "Print Design", prompt: "Swiss International Style typography poster...", image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=800" },
+                { id: 302, title: "Distorted Glitch Typography", category: "Experimental", prompt: "Avant-garde experimental typography poster...", image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800" },
+                { id: 303, title: "Luxury Serif Editorial", category: "Magazine Layout", prompt: "High-fashion magazine typographic layout...", image: "https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?auto=format&fit=crop&q=80&w=800" },
+                { id: 304, title: "Neon Script Signage", category: "Environmental", prompt: "Cinematic shot of a custom neon script sign...", image: "https://images.unsplash.com/photo-1554757387-21770d591b29?auto=format&fit=crop&q=80&w=800" }
             ];
+
+            // Render Functions to keep JSX clean
+            const renderCollections = () => (
+                <>
+                    {/* Section 1: Advanced UI Design Prompts */}
+                    <section className={`px-6 pb-24 max-w-[1600px] mx-auto ${activeView === 'prompts' ? 'pt-32' : ''}`}>
+                        <div className="flex items-end justify-between mb-12 border-b border-[#E5E5E0] pb-6">
+                            <div>
+                                <div className="text-xs font-bold tracking-widest text-[#1A1A1A]/40 uppercase mb-2">Collection 01</div>
+                                <h2 className="font-serif text-3xl md:text-4xl">Advanced UI Design</h2>
+                            </div>
+                            <div className="hidden md:flex gap-4 text-sm text-[#1A1A1A]/40">
+                                <div className="flex items-center gap-2">
+                                    <Grid size={14} />
+                                    <span className="underline decoration-1 underline-offset-4 text-[#1A1A1A]">Grid View</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
+                            {uiPrompts.map((item) => (
+                                <div key={item.id} className="group relative cursor-pointer">
+                                    <div className={`aspect-[4/3] overflow-hidden ${item.color} relative`}>
+                                        <img src={item.image} alt={item.title} onError={handleImageError} className="w-full h-full object-cover transition-transform duration-[800ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[0.98] group-hover:opacity-90" />
+                                        <div className="absolute top-6 left-6 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                                            {item.palette.map((hex, index) => (
+                                                <div key={index} className="w-4 h-4 rounded-full shadow-sm border border-white/20" style={{backgroundColor: hex}}></div>
+                                            ))}
+                                        </div>
+                                        <div className="absolute inset-0 bg-white/10 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8 translate-y-4 group-hover:translate-y-0 ease-out">
+                                            <div className="bg-[#FDFDFD]/95 backdrop-blur-xl p-6 shadow-sm border border-[#FDFDFD]/20">
+                                                <div className="flex justify-between items-start mb-4">
+                                                    <span className="text-xs font-bold tracking-widest uppercase text-[#1A1A1A]/40">{item.category}</span>
+                                                    <div className="text-[#1A1A1A]/40 hover:text-[#1A1A1A] transition-colors"><Copy size={14} /></div>
+                                                </div>
+                                                <p className="text-sm leading-relaxed text-[#1A1A1A]/80 font-mono line-clamp-3">{item.prompt}</p>
+                                                <div className="mt-4 pt-4 border-t border-[#1A1A1A]/5 flex justify-between items-center">
+                                                    <div className="flex gap-2 text-xs text-[#1A1A1A]/40">
+                                                        <span className="bg-[#1A1A1A]/5 px-2 py-0.5 rounded">v6.0</span>
+                                                        <span className="bg-[#1A1A1A]/5 px-2 py-0.5 rounded">--ar 3:2</span>
+                                                    </div>
+                                                    <span className="text-xs font-medium hover:underline flex items-center gap-1"><Command size={10} /> C</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="mt-4 flex justify-between items-center">
+                                        <h3 className="text-lg font-medium tracking-tight">{item.title}</h3>
+                                        <div className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-[#1A1A1A]/40"><ArrowRight size={16} /></div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Section 2: Contemporary Photography */}
+                    <section className="bg-[#F5F5F3] py-24 border-t border-[#E5E5E0]">
+                        <div className="px-6 max-w-[1600px] mx-auto">
+                            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                                <div>
+                                    <div className="text-xs font-bold tracking-widest text-[#1A1A1A]/40 uppercase mb-2">Collection 02</div>
+                                    <h2 className="font-serif text-3xl md:text-4xl">Contemporary Photography Vault</h2>
+                                </div>
+                                <p className="text-[#1A1A1A]/60 max-w-sm text-sm leading-relaxed">
+                                    An expandable vault of modern photography styles presented in a restrained, gallery-like interface.
+                                </p>
+                            </div>
+                            <div className="flex overflow-x-auto pb-8 gap-8 scrollbar-hide snap-x">
+                                {photoPrompts.map((photo) => (
+                                    <div key={photo.id} className="min-w-[300px] md:min-w-[400px] snap-start group cursor-pointer relative">
+                                        <div className="aspect-[3/4] overflow-hidden bg-white mb-4 relative">
+                                            <img src={photo.image} alt={photo.title} onError={handleImageError} className="w-full h-full object-cover transition-transform duration-[1s] group-hover:scale-105" />
+                                            {/* Updated Hover Reveal for Photography */}
+                                            <div className="absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                                                <p className="text-xs text-white/90 font-mono leading-relaxed">{photo.prompt}</p>
+                                                <div className="mt-4 flex gap-2">
+                                                    <span className="text-[10px] border border-white/20 px-2 py-0.5 rounded-full text-white/60">#viral</span>
+                                                    <span className="text-[10px] border border-white/20 px-2 py-0.5 rounded-full text-white/60">#editorial</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <h4 className="font-serif text-xl mb-1 group-hover:text-[#1A1A1A]/60 transition-colors">{photo.title}</h4>
+                                        <div className="h-px w-full bg-[#1A1A1A]/10 my-3 group-hover:w-0 transition-all duration-700"></div>
+                                        <p className="text-xs text-[#1A1A1A]/50 font-mono truncate group-hover:opacity-0 transition-opacity">{photo.prompt}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Section 3: Editorial Typography */}
+                    <section className="px-6 py-24 max-w-[1600px] mx-auto border-t border-[#E5E5E0]">
+                        <div className="flex items-end justify-between mb-12">
+                            <div>
+                                <div className="text-xs font-bold tracking-widest text-[#1A1A1A]/40 uppercase mb-2">Collection 03</div>
+                                <h2 className="font-serif text-3xl md:text-4xl">Editorial Typography</h2>
+                            </div>
+                            <button className="flex items-center gap-2 text-sm text-[#1A1A1A]/40 hover:text-[#1A1A1A] transition-colors">
+                                <Type size={14} />
+                                <span className="underline decoration-1 underline-offset-4">Browse Specimen</span>
+                            </button>
+                        </div>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            {typePrompts.map((type) => (
+                                <div key={type.id} className="group cursor-pointer">
+                                    <div className="aspect-[3/4] bg-[#F0F0F0] overflow-hidden relative mb-4">
+                                        <img src={type.image} alt={type.title} onError={handleImageError} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                                        
+                                        {/* Updated Hover Reveal for Typography - Matches UI Section */}
+                                        <div className="absolute inset-0 bg-white/10 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-4 translate-y-4 group-hover:translate-y-0 ease-out">
+                                            <div className="bg-[#FDFDFD]/95 backdrop-blur-xl p-4 shadow-sm border border-[#FDFDFD]/20">
+                                                <div className="flex justify-between items-start mb-2">
+                                                    <span className="text-[10px] font-bold tracking-widest uppercase text-[#1A1A1A]/40">{type.category}</span>
+                                                    <div className="text-[#1A1A1A]/40 hover:text-[#1A1A1A] transition-colors"><Copy size={12} /></div>
+                                                </div>
+                                                <p className="text-xs leading-relaxed text-[#1A1A1A]/80 font-mono line-clamp-4">{type.prompt}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="flex justify-between items-start">
+                                        <div>
+                                            <span className="text-[10px] font-bold uppercase tracking-widest text-[#1A1A1A]/40 block mb-1">{type.category}</span>
+                                            <h4 className="text-sm font-medium leading-tight">{type.title}</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                </>
+            );
 
             return (
                 <div className="min-h-screen text-[#1A1A1A] font-sans selection:bg-[#E5E5E0] selection:text-black">
@@ -261,12 +402,12 @@
                 <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'bg-[#FDFDFD]/90 backdrop-blur-sm border-b border-[#E5E5E0]' : 'bg-transparent'}`}>
                     <div className="max-w-[1600px] mx-auto px-6 h-20 flex items-center justify-between">
                     <div className="flex items-center gap-8">
-                        <span className="text-xl tracking-tight font-serif font-bold">AEON</span>
+                        <span onClick={() => setActiveView('index')} className="text-xl tracking-tight font-serif font-bold cursor-pointer hover:opacity-70 transition-opacity">AEON</span>
                         <div className="hidden md:flex gap-6 text-sm font-medium tracking-wide text-[#1A1A1A]/60">
-                        <a href="#" className="hover:text-[#1A1A1A] transition-colors duration-300">Index</a>
-                        <a href="#" className="text-[#1A1A1A]">Prompts</a>
-                        <a href="#" className="hover:text-[#1A1A1A] transition-colors duration-300">Archive</a>
-                        <a href="#" className="hover:text-[#1A1A1A] transition-colors duration-300">About</a>
+                            <button onClick={() => setActiveView('index')} className={`${activeView === 'index' ? 'text-[#1A1A1A]' : 'hover:text-[#1A1A1A]'} transition-colors duration-300`}>Index</button>
+                            <button onClick={() => setActiveView('prompts')} className={`${activeView === 'prompts' ? 'text-[#1A1A1A]' : 'hover:text-[#1A1A1A]'} transition-colors duration-300`}>Prompts</button>
+                            <button onClick={() => setActiveView('archive')} className={`${activeView === 'archive' ? 'text-[#1A1A1A]' : 'hover:text-[#1A1A1A]'} transition-colors duration-300`}>Archive</button>
+                            <button onClick={() => setActiveView('about')} className={`${activeView === 'about' ? 'text-[#1A1A1A]' : 'hover:text-[#1A1A1A]'} transition-colors duration-300`}>About</button>
                         </div>
                     </div>
                     <div className="flex items-center gap-6">
@@ -283,185 +424,39 @@
                     </div>
                 </nav>
 
-                {/* Hero Section */}
-                <section className="pt-48 pb-32 px-6 max-w-[1600px] mx-auto text-center relative overflow-hidden">
-                    <div className="animate-fade-in-up transition-all duration-1000 ease-out">
-                    <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95] mb-8 text-[#1A1A1A]">
-                        Curated Intelligence.
-                    </h1>
-                    <p className="text-[#1A1A1A]/60 text-lg md:text-xl font-light tracking-wide max-w-2xl mx-auto leading-relaxed">
-                        The essential digital archive for high-fidelity prompt engineering. 
-                        Designed for the modern creative technologist.
-                    </p>
-                    </div>
+                {/* Main Content Router */}
+                <main className="min-h-screen">
                     
-                    {/* Subtle decorative line */}
-                    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-px h-16 bg-gradient-to-b from-[#E5E5E0] to-transparent"></div>
-                </section>
-
-                {/* Section 1: Advanced UI Design Prompts */}
-                <section className="px-6 pb-24 max-w-[1600px] mx-auto">
-                    <div className="flex items-end justify-between mb-12 border-b border-[#E5E5E0] pb-6">
-                    <div>
-                        <div className="text-xs font-bold tracking-widest text-[#1A1A1A]/40 uppercase mb-2">Collection 01</div>
-                        <h2 className="font-serif text-3xl md:text-4xl">Advanced UI Design</h2>
-                    </div>
-                    <div className="hidden md:flex gap-4 text-sm text-[#1A1A1A]/40">
-                        <div className="flex items-center gap-2">
-                            <Grid size={14} />
-                            <span className="underline decoration-1 underline-offset-4 text-[#1A1A1A]">Grid View</span>
-                        </div>
-                    </div>
-                    </div>
-
-                    {/* The Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
-                    {uiPrompts.map((item) => (
-                        <div key={item.id} className="group relative cursor-pointer">
-                        {/* Image Container */}
-                        <div className={`aspect-[4/3] overflow-hidden ${item.color} relative`}>
-                            <img 
-                            src={item.image} 
-                            alt={item.title}
-                            className="w-full h-full object-cover transition-transform duration-[800ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[0.98] group-hover:opacity-90"
-                            />
-                            
-                            {/* Palette Indicator */}
-                            <div className="absolute top-6 left-6 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                                {item.palette.map((hex, index) => (
-                                    <div key={index} className="w-4 h-4 rounded-full shadow-sm border border-white/20" style={{backgroundColor: hex}}></div>
-                                ))}
-                            </div>
-
-                            {/* Glass Overlay on Hover */}
-                            <div className="absolute inset-0 bg-white/10 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8 translate-y-4 group-hover:translate-y-0 ease-out">
-                            <div className="bg-[#FDFDFD]/95 backdrop-blur-xl p-6 shadow-sm border border-[#FDFDFD]/20">
-                                <div className="flex justify-between items-start mb-4">
-                                <span className="text-xs font-bold tracking-widest uppercase text-[#1A1A1A]/40">{item.category}</span>
-                                <div className="text-[#1A1A1A]/40 hover:text-[#1A1A1A] transition-colors">
-                                    <Copy size={14} />
-                                </div>
-                                </div>
-                                <p className="text-sm leading-relaxed text-[#1A1A1A]/80 font-mono line-clamp-3">
-                                {item.prompt}
+                    {/* View: Index */}
+                    {activeView === 'index' && (
+                        <>
+                            {/* Hero Section */}
+                            <section className="pt-48 pb-32 px-6 max-w-[1600px] mx-auto text-center relative overflow-hidden">
+                                <div className="animate-fade-in-up transition-all duration-1000 ease-out">
+                                <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95] mb-8 text-[#1A1A1A]">
+                                    Curated Intelligence.
+                                </h1>
+                                <p className="text-[#1A1A1A]/60 text-lg md:text-xl font-light tracking-wide max-w-2xl mx-auto leading-relaxed">
+                                    The essential digital archive for high-fidelity prompt engineering. 
+                                    Designed for the modern creative technologist.
                                 </p>
-                                <div className="mt-4 pt-4 border-t border-[#1A1A1A]/5 flex justify-between items-center">
-                                <div className="flex gap-2 text-xs text-[#1A1A1A]/40">
-                                    <span className="bg-[#1A1A1A]/5 px-2 py-0.5 rounded">v6.0</span>
-                                    <span className="bg-[#1A1A1A]/5 px-2 py-0.5 rounded">--ar 3:2</span>
                                 </div>
-                                <span className="text-xs font-medium hover:underline flex items-center gap-1">
-                                    <Command size={10} /> C
-                                </span>
-                                </div>
-                            </div>
-                            </div>
-                        </div>
+                                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-px h-16 bg-gradient-to-b from-[#E5E5E0] to-transparent"></div>
+                            </section>
+                            {renderCollections()}
+                        </>
+                    )}
 
-                        {/* Title Below */}
-                        <div className="mt-4 flex justify-between items-center">
-                            <h3 className="text-lg font-medium tracking-tight">{item.title}</h3>
-                            <div className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-[#1A1A1A]/40">
-                                <ArrowRight size={16} />
-                            </div>
-                        </div>
-                        </div>
-                    ))}
-                    </div>
-                </section>
+                    {/* View: Prompts (Collections only) */}
+                    {activeView === 'prompts' && renderCollections()}
 
-                {/* Section 2: Contemporary Photography */}
-                <section className="bg-[#F5F5F3] py-24 border-t border-[#E5E5E0]">
-                    <div className="px-6 max-w-[1600px] mx-auto">
-                    <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-                        <div>
-                            <div className="text-xs font-bold tracking-widest text-[#1A1A1A]/40 uppercase mb-2">Collection 02</div>
-                            <h2 className="font-serif text-3xl md:text-4xl">Contemporary Photography Vault</h2>
-                        </div>
-                        <p className="text-[#1A1A1A]/60 max-w-sm text-sm leading-relaxed">
-                        An expandable vault of modern photography styles presented in a restrained, gallery-like interface.
-                        </p>
-                    </div>
+                    {/* View: Archive */}
+                    {activeView === 'archive' && <ArchiveView />}
 
-                    {/* Horizontal Gallery */}
-                    <div className="flex overflow-x-auto pb-8 gap-8 scrollbar-hide snap-x">
-                        {photoPrompts.map((photo) => (
-                        <div key={photo.id} className="min-w-[300px] md:min-w-[400px] snap-start group cursor-pointer">
-                            <div className="aspect-[3/4] overflow-hidden bg-white mb-4 relative">
-                            <img 
-                                src={photo.image} 
-                                alt={photo.title}
-                                className="w-full h-full object-cover transition-transform duration-[1s] group-hover:scale-105"
-                            />
-                            <div className="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                                Preview
-                            </div>
-                            </div>
-                            <h4 className="font-serif text-xl mb-1 group-hover:text-[#1A1A1A]/60 transition-colors">{photo.title}</h4>
-                            <div className="h-px w-full bg-[#1A1A1A]/10 my-3 group-hover:w-0 transition-all duration-700"></div>
-                            <p className="text-xs text-[#1A1A1A]/50 font-mono truncate">{photo.prompt}</p>
-                            <div className="flex gap-2 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span className="text-[10px] border border-[#1A1A1A]/10 px-2 py-0.5 rounded-full text-[#1A1A1A]/40">#viral</span>
-                            <span className="text-[10px] border border-[#1A1A1A]/10 px-2 py-0.5 rounded-full text-[#1A1A1A]/40">#editorial</span>
-                            </div>
-                        </div>
-                        ))}
-                        
-                        {/* "More" Card */}
-                        <div className="min-w-[200px] flex items-center justify-center border border-dashed border-[#1A1A1A]/20 snap-start hover:bg-[#E5E5E0]/30 transition-colors cursor-pointer">
-                        <div className="text-center">
-                            <div className="mx-auto mb-2 text-[#1A1A1A]/20 flex justify-center">
-                                <Hash size={24} />
-                            </div>
-                            <span className="text-sm font-medium text-[#1A1A1A]/40">View Full Archive</span>
-                        </div>
-                        </div>
-                    </div>
-                    </div>
-                </section>
+                    {/* View: About */}
+                    {activeView === 'about' && <AboutView />}
 
-                {/* Section 3: Kinetic & Motion Art (New) */}
-                <section className="px-6 py-24 max-w-[1600px] mx-auto border-t border-[#E5E5E0]">
-                    <div className="flex items-end justify-between mb-12">
-                    <div>
-                        <div className="text-xs font-bold tracking-widest text-[#1A1A1A]/40 uppercase mb-2">Collection 03</div>
-                        <h2 className="font-serif text-3xl md:text-4xl">Kinetic & 3D Motion</h2>
-                    </div>
-                    <button className="flex items-center gap-2 text-sm text-[#1A1A1A]/40 hover:text-[#1A1A1A] transition-colors">
-                        <Box size={14} />
-                        <span className="underline decoration-1 underline-offset-4">Explore Collection</span>
-                    </button>
-                    </div>
-
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    {motionPrompts.map((motion) => (
-                        <div key={motion.id} className="group cursor-pointer">
-                        <div className="aspect-square bg-[#F0F0F0] overflow-hidden relative mb-4">
-                            <img 
-                                src={motion.image} 
-                                alt={motion.title}
-                                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
-                            />
-                            <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors"></div>
-                            
-                            {/* Play Icon Overlay */}
-                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100">
-                                <div className="text-white ml-1">
-                                    <Play size={20} fill="white" />
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div className="flex justify-between items-start">
-                            <div>
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-[#1A1A1A]/40 block mb-1">{motion.category}</span>
-                            <h4 className="text-sm font-medium leading-tight">{motion.title}</h4>
-                            </div>
-                        </div>
-                        </div>
-                    ))}
-                    </div>
-                </section>
+                </main>
 
                 {/* Minimal Footer */}
                 <footer className="px-6 py-12 max-w-[1600px] mx-auto border-t border-[#E5E5E0] mt-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
